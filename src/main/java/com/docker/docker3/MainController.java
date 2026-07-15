@@ -1,0 +1,14 @@
+package com.docker.docker3;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class MainController {
+    
+    @RequestMapping("/")
+    public String hello() {
+        return "Starting with learning Docker and Spring Boot";
+    }
+    
+}
