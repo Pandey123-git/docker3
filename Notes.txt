@@ -13,4 +13,13 @@ docker exec mysqldb /bin/bash -> by this we enter inside the bash shell
 Step 3:
 mysql -u root -proot -> now inside bash shell we run this to open mysql terminal, where we get our create database spring
 
+* now we can add in work with same url in application.properties but with different port number, example -> jdbc:mysql://localhost:3307/spring and remember it should has
+spring database reside there.
+
+* also is we containerize the spring boot app with mysql connected, then localhost is present inside the application.properties then it will look mysql inside the same
+container only, means inside the docker host.
+
+* then the url becomes -> jdbc:mysql://host.docker.internal:3306/spring -> this tells container to look in host machine not in docker host. Also this will fail to create
+jar file. Then the solution is to build jar using the commandline in ./mvnw.
+command to run -> ./mvnw clean install -DskipTests
 
