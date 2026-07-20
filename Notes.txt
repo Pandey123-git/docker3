@@ -1,0 +1,16 @@
+Step 1:
+docker run --name=mysqldb -e MYSQL_ROOT_PASSWORD=root /
+-e MYSQL_DATABASE=spring \  # this environment variable creates database after initialisation.
+-p 3307:3306 \              # port to 3307 on host because already installed mysql
+-d mysql:latest
+
+* after upper step implementation, in network setting of this container we can see the host ip and
+  host port.
+
+Step 2:
+docker exec mysqldb /bin/bash -> by this we enter inside the bash shell
+
+Step 3:
+mysql -u root -proot -> now inside bash shell we run this to open mysql terminal, where we get our create database spring
+
+
